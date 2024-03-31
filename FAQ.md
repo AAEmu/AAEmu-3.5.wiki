@@ -33,24 +33,6 @@
 - Q: Where can I find IDs for NPC/Mobs/Items/etc?
 - A: http://archeagedatabase.net/ or by opening the included database file in your client.
 ***
-- Q: I'm getting loot related tables missing from my server database, how do I get these?
-- A: Replace your server database with this file, NOT the one from your client https://drive.google.com/file/d/1OQv_1QrkBJ02ttC4Vqj20p7C2uD57DCl/view?usp=sharing
-***
-- Q: When making my own server during step #5 on the wiki what does the Insert SQL statement set as the password?
-- A: "n4bQgYhMfWWaL+qgxVrQFaO/TxsrC4Is0V1sFbDwCgg=" is actually "test" that is encrypted.
-***
-- Q: If I want to make my own password, can I use normal text like "password123" in the database?
-- A: No, you need to encrypt it using a base64 SHA256 hash.
-***
-- Q: What's the code for encrypting the password?
-- A: In javascript for example you can do something like
-
-`const crypto = require('crypto');`
-
-`const hash = crypto.createHash('sha256').update('MYPASSWORDHERE').digest('base64');`
-
-`console.log(hash);`
-***
 - Q: What is the maximum grade for items when spawning them?
 - A: Mythic
 ***
