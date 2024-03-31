@@ -1,10 +1,6 @@
 - Q: What is AAEmu?
 - A: It's an open source server side emulator code to communicate with the ArcheAge 3.0.3.0 Client.
 ***
-- Q: What can I do to help?
-- A: If you're fluent in C#, contact @Broc and he can give you a basic rundown of how things work and get you started.
-- A2: If you're just looking to help test we still need you! Just download the client & launcher found on the wiki and report bugs in #bug-report after becoming a Tester role using #role-request .
-***
 - Q: My client crashes.
 - A: Delete the ArcheAge folder entirely from your documents directory with the client closed, if it continues to crash please provide details including the crash log.
 ***
