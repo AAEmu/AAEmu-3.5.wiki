@@ -30,7 +30,7 @@ This guide will help you get started with the AAEmu project both as an experienc
 
 1. Download - Archeage Reference Sqlite Database
 
-    Download [compact.sqlite3](https://cdn.discordapp.com/attachments/1223420538291093514/1224896443102531584/compact.3030.custom.7z?ex=661f28b5&is=660cb3b5&hm=3203b4a884cc8774435c0c57a4df58af1dc32f7960fbf35f7c99d296b810583f&) and copy this file to the `AAEmu.Game/Data` folder in the location where you downloaded from the repository (previous step).
+    Download [compact.sqlite3](https://cdn.discordapp.com/attachments/1223420538291093514/1228360769058377728/compact.3030.custom.7z?ex=662bc31d&is=66194e1d&hm=ef23d8d2ff156a30d5c97b74970bad210f18f6c7a46f90cac629c5ad9c0c9b1a&) and copy this file to the `AAEmu.Game/Data` folder in the location where you downloaded from the repository (previous step).
 
 1. Download and Extract - Archeage Client
 
