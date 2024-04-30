@@ -1,7 +1,7 @@
 # Default settings
 
 The default settings included in the ``ExampleConfig.json`` files should be good for most instances of testing locally and within a LAN environment.
-For the login server this is [AAEmu.Login/ExampleConfig.json](https://github.com/AAEmu/AAEmu/blob/develop/AAEmu.Login/ExampleConfig.json) and for the game server this would be [AAEmu.Game/ExampleConfig.json](https://github.com/AAEmu/AAEmu/blob/develop/AAEmu.Game/ExampleConfig.json).
+For the login server this is [AAEmu.Login/ExampleConfig.json](https://github.com/NL0bP/AAEmu/blob/develop/AAEmu.Login/ExampleConfig.json) and for the game server this would be [AAEmu.Game/ExampleConfig.json](https://github.com/NL0bP/AAEmu/blob/develop/AAEmu.Game/ExampleConfig.json).
 
 ## Login server ``Config.json``
 
