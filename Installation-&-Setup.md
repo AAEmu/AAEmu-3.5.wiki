@@ -22,7 +22,7 @@ This guide will help you get started with the AAEmu project both as an experienc
    
    Go to [AAEmu Repository](https://github.com/NL0bP/AAEmu) and download the repository [AAEmu 3.0.3.0](https://github.com/NL0bP/AAEmu/tree/client_version/3.0_client(2017-03-15)%2B).
    
-   We strongly recommend to use the `client_version/3.0_client(2017-03-15)+` branch (stable).
+   We strongly recommend to use the `client_version/3.0_client(2017-03-15)+` branch.
    
    You can download the repository as a `zip` file or `clone` it using git.
 
@@ -30,7 +30,11 @@ This guide will help you get started with the AAEmu project both as an experienc
 
 1. Download - Archeage Reference Sqlite Database
 
-    Download [compact.sqlite3](https://cdn.discordapp.com/attachments/1223420538291093514/1228360769058377728/compact.3030.custom.7z?ex=662bc31d&is=66194e1d&hm=ef23d8d2ff156a30d5c97b74970bad210f18f6c7a46f90cac629c5ad9c0c9b1a&) and copy this file to the `AAEmu.Game/Data` folder in the location where you downloaded from the repository (previous step).
+    [Attention! The format of the database has been changed:](https://github.com/NL0bP/AAEmu/commit/f02a1b42d6c87629dce7a08b34cd3da5db82802b)
+    - Now requires the database compact.server.table.sqlite3 - contains server tables;
+    - Now the database required is compact.sqlite3 - the database from the current client;
+
+    Download [compact.sqlite3 & compact.server.table.sqlite3] and copy this files to the `AAEmu.Game/Data` folder in the location where you downloaded from the repository (previous step).
 
 1. Download and Extract - Archeage Client
 
