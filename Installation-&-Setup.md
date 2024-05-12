@@ -54,7 +54,7 @@ This guide will help you get started with the AAEmu project both as an experienc
 
    ![image](https://github.com/AAEmu/AAEmu/assets/19890735/9399c1aa-5a7b-4a5a-9e0c-b1d230b5842c)
 
-1. Name these schemas `aaemu_game` and `aaemu_login`, your workbench should now look like this:
+1. Name these schemas `aaemu_game_3030` and `aaemu_login`, your workbench should now look like this:
 
    ![image](https://github.com/AAEmu/AAEmu/assets/19890735/7529c094-8aa2-4d81-98f1-4f6280fea5ab)
 
@@ -75,7 +75,7 @@ This guide will help you get started with the AAEmu project both as an experienc
    
    ![image](https://github.com/AAEmu/AAEmu/assets/19890735/a8a6a9db-9a6f-429e-b1c3-b0b2d4bd99d2)
 
-1. Select **aaemu_game** schema and repeat the process for **aaemu_game.sql** file.
+1. Select **aaemu_game_3030** schema and repeat the process for **aaemu_game.sql** file.
 
 1. After you have generated your tables in this way, select the **aaemu_login** schema and open an sql tab if one isn’t already open using this icon.
    
