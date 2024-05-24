@@ -20,7 +20,7 @@ This guide will help you get started with the AAEmu project both as an experienc
 
 1. Download - AAEmu Repository
    
-   Go to [AAEmu Repository](https://github.com/NL0bP/AAEmu) and download the repository [AAEmu 3.0.3.0](https://github.com/NL0bP/AAEmu/tree/client_version/3.0_client(2017-03-15)%2B).
+   Go to [AAEmu Repository](https://github.com/NL0bP/AAEmu) and download the repository [AAEmu 3.0.3.0](https://github.com/NL0bP/AAEmu/tree/client_version/3.0_client_(2017-03-15)%2B).
    
    We strongly recommend to use the `client_version/3.0_client(2017-03-15)+` branch.
    
