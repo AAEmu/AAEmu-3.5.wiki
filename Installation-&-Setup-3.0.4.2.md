@@ -39,7 +39,7 @@ This guide will help you get started with the AAEmu project both as an experienc
 
 1. Download and Extract - Archeage Client
 
-    Download the Archeage Client v.3.0.4.2 (r330995) from one of the options below:
+    Download the Archeage Client v.3.0.4.2 (r336598) from one of the options below:
 
     - [Option 1 (Mega)](https://mega.nz/file/Gygi1BZQ#9YZChSF7NwWyGWnhu79mwDfDOBoT8hCcoH_zMB-kD9c)
     - [Option 2 (Mega)](https://mega.nz/file/fnACkQ7D#k76CR3EYQzd_qaEtiVeeNBnxKkcJ9OBr7M8t1xn4UXI)
