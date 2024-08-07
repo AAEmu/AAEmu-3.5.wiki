@@ -11,6 +11,6 @@
 2. [MEGA](https://mega.nz/file/fnACkQ7D#k76CR3EYQzd_qaEtiVeeNBnxKkcJ9OBr7M8t1xn4UXI)
 3. [TORRENT](https://cdn.discordapp.com/attachments/1110931096197136494/1270825274853953638/ArcheAge_3_0_4.7z.torrent?ex=66b51bc4&is=66b3ca44&hm=b359ca5a6624b173b1f0f30d971178cc4c0193d77723db6f8626c0a37d1b1400&)
 
-## Launcher
+## Archeage Game Launcher
 
 - **Launcher:** [github](https://github.com/ZeromusXYZ/AAEmu-Launcher/releases)  [wiki](https://github.com/ZeromusXYZ/AAEmu-Launcher/wiki)
