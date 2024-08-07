@@ -33,6 +33,7 @@ This guide will help you get started with the AAEmu project both as an experienc
     [Attention! The format of the database has been changed:](https://github.com/NL0bP/AAEmu/commit/f02a1b42d6c87629dce7a08b34cd3da5db82802b)
     - Now requires the database compact.server.table.sqlite3 - contains server tables;
     - Now the database required is compact.sqlite3 - the database from the current client;
+    - Find the link to download the database in our discord, in the FAQ section;
 
     Download [compact.sqlite3 & compact.server.table.sqlite3] and copy this files to the `AAEmu.Game/Data` folder in the location where you downloaded from the repository (previous step).
 
@@ -62,7 +63,7 @@ This guide will help you get started with the AAEmu project both as an experienc
 
 1. After you have made both schemas, select the **aaemu_login** schema by double clicking it.
    
-   You should see it become **bold** (Like the aaemu_game schema is the picture above) to indicate that it is selected.
+   You should see it become **bold** (Like the aaemu_game_3030 schema is the picture above) to indicate that it is selected.
 
 1. Go to the location where you downloaded from the repository and enter into the `SQL` folder
    
@@ -145,12 +146,13 @@ This guide will help you get started with the AAEmu project both as an experienc
                 "Port": "3306",
                 "User": "change to your user name",
                 "Password": "change to your user password",
-                "Database": "aaemu_game"
+                "Database": "aaemu_game_3030"
             }
         },
         "CharacterNameRegex": "^[a-zA-Z0-9а-яА-Я]{1,18}$",
         "MaxConcurencyThreadPool": 8,
-        "HeightMapsEnable": false
+        "HeightMapsEnable": true,
+        "DefaultLanguage": "en_us"
     }
     ```
 
