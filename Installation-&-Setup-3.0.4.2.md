@@ -236,6 +236,11 @@ Start the servers in the following order:
 
    ![image](https://github.com/AAEmu/AAEmu/assets/19890735/bc6752b9-df83-45c4-8e71-4a696b1b88c3)
 
+#### Correct the client configuration file
+
+Check that you have `cl_serveraddr = 127.0.0.1` corrected in your client config.
+The IP value depends on your network configuration.
+
 #### Playing the game
 
 1. Open the Launcher and configure your username and password
