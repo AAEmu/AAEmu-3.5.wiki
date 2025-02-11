@@ -43,8 +43,7 @@ This guide will help you get started with the AAEmu project both as an experienc
 
     - [Option 1 (Mega)](https://mega.nz/file/Gygi1BZQ#9YZChSF7NwWyGWnhu79mwDfDOBoT8hCcoH_zMB-kD9c)
     - [Option 2 (Mega)](https://mega.nz/file/j7QRQboS#_XRVGqlyQWk8OGo0jQF7SoAttsJFBAwLSMwB7H-RwUc)
-    - [Option 3 (Torrent)](https://cdn.discordapp.com/attachments/1110931096197136494/1270825274853953638/ArcheAge_3_0_4.7z.torrent?ex=66b51bc4&is=66b3ca44&hm=b359ca5a6624b173b1f0f30d971178cc4c0193d77723db6f8626c0a37d1b1400&)
-
+    
 1. Download and Extract - Archeage Game Launcher
 
     [Download Latest](https://github.com/ZeromusXYZ/AAEmu-Launcher/releases/latest)
