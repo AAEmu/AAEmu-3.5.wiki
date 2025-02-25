@@ -3,7 +3,6 @@
 - **Client v.3.0.3.0 (r330995):**
 1. [MEGA](https://mega.nz/folder/C3Q0WQjT#vRUethZLPiYSo2B4nE_etg/file/urYCTQ4a)
 2. [GDRIVE](https://drive.google.com/file/d/1KQE-OIgGaOSqr69MufLe8R6odaIK8nit/view?usp=sharing)
-3. [TORRENT](https://cdn.discordapp.com/attachments/1218080130140864512/1270986467417657376/ArcheRage_3.0.3_RU_EU.7z.torrent?ex=66b5b1e3&is=66b46063&hm=6e476d824662c5c4d68287a3959ea6ed128e66b6f8558eb1d298b70b0acf2188&)
 
 ## For AAEmu version 3.0.4.2
 
