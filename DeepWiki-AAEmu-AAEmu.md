@@ -1,3 +1,2 @@
-# [DeepWiki](https://deepwiki.com/)
-[AAEmu/AAEmu](https://github.com/AAEmu/AAEmu)
+# DeepWiki AAEmu
 https://deepwiki.com/AAEmu/AAEmu
