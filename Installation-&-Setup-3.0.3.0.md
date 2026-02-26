@@ -16,7 +16,7 @@ This guide will help you get started with the AAEmu project both as an experienc
 
 1. Install .NET SDK.
 
-    Download [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) and follow all the default wizard setup instructions to install the SDK, this is required to build and run the project.
+    Download [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) and follow all the default wizard setup instructions to install the SDK, this is required to build and run the project.
 
 1. Download - AAEmu Repository
    
