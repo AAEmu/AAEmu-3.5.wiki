@@ -1,40 +1,114 @@
-- Q: What is AAEmu?
-- A: It's an open source server side emulator code to communicate with the ArcheAge 3.0.3.0 Client.
-***
-- Q: My client crashes.
-- A: Delete the ArcheAge folder entirely from your documents directory with the client closed, if it continues to crash please provide details including the crash log.
-***
-- Q: Where can I find the wiki?
-- A: https://github.com/NL0bP/AAEmu/wiki
-***
-- Q: How do I make my own server?
-- A: For local hosting of your own server, the guide can be found on the wiki. If you have any issues, please provide a detailed description and screenshots. We will improve the guide in future.
-***
-- Q: What client should I use to play/test?
-- A: The wiki provides all of the files you need, but we personally recommend https://mega.nz/folder/C3Q0WQjT#vRUethZLPiYSo2B4nE_etg/file/urYCTQ4a
-***
-- Q: Where can I find the launcher?
-- A: https://github.com/ZeromusXYZ/AAEmu-Launcher/releases
-***
-- Q: How do I use the launcher?
-- A: https://github.com/ZeromusXYZ/AAEmu-Launcher/wiki
-***
-- Q: How do I use commands in game to spawn things in/fly/teleport?
-- A: Type /help in local chat. It'll bring up a list of commands and you can work from that.
-***
-- Q: My client is crashing after I changed my game to DirectX 9 (it worked the first time I started but doesn't anymore)?
-- A: This is related to having played newer versions of ArcheAge and something conflicting when trying to launch the 1.2 version. Change your DX version back to 11 OR use Zero's newest launcher to generate a new config file automatically as seen here
-![](https://media.discordapp.net/attachments/537668021871837185/582318711579344902/unknown.png)
-***
-- Q: Where can I find IDs for NPC/Mobs/Items/etc?
-- A: http://archeagedatabase.net/ or by opening the included database file in your client.
-***
-- Q: What is the maximum grade for items when spawning them?
-- A: Mythic
-***
-- Q: I need a specific client where can I find a directory of all clients?
-- A: https://mega.nz/#F!C3Q0WQjT!vRUethZLPiYSo2B4nE_etg
-***
-- Q: Do you have a already pre-compiled version of the dev branch as of 04/01/2024?
-- A: This includes batch scripts to start the files as well, but you still need to follow the wiki in regards to setup (except the latest SQL file is included in your server source already so do not replace the server side one). This just gives you access to the latest source code for version 3.0.3.0 without needing visual studio (although the source code is included). https://github.com/NL0bP/AAEmu/releases
-***
+# FAQ
+
+*   Audience: Contributors, testers, and players
+*   Last verified against: `develop` on February 28, 2026
+*   Prerequisites: None
+
+## Project basics
+
+### What is AAEmu
+
+AAEmu is an open source server emulator for ArcheAge 1.2.
+
+### Which client version is supported
+
+`develop` targets ArcheAge 1.2 (`r208022`).
+
+### How can I help
+
+Join the community on [Discord](https://discord.gg/aaemu) and contribute code,
+testing, or issue reports.
+
+### Where should I ask support questions
+
+Use both official support channels as needed:
+
+*   Real-time troubleshooting:
+    [Discord](https://discord.gg/aaemu)
+*   Searchable long-form support:
+    [GitHub Discussions](https://github.com/AAEmu/AAEmu/discussions)
+
+See [Getting Help](Getting-Help) and [Help Us Help You](Help-Us-Help-You).
+
+## Setup and local development
+
+### Preferred way to run locally
+
+Use [Aspire Development Guide](Aspire-Development-Guide).
+
+### Can I still use manual setup or Docker
+
+Yes. Both are still supported:
+
+*   [Installation & Setup](Installation-&-Setup)
+*   [Docker Installation Guide](Docker-Installation-Guide)
+
+### Do I still insert game servers into MySQL `aaemu_login.game_servers`
+
+No. Server listings are now defined in login configuration (`GameServers`) via
+JSON and/or environment variables.
+
+### Config precedence after the recent PR wave
+
+For game server config, `Config.Local.json` is loaded last and overrides all
+other game config files.
+
+## Client and launcher
+
+### Where can I find the launcher
+
+Use the latest release:
+[AAEmu Launcher releases](https://github.com/ZeromusXYZ/AAEmu-Launcher/releases)
+
+### Where can I find client downloads
+
+Use the client list on [Client](Client).
+
+If you need a directory of many client versions, use:
+[MEGA client directory](https://mega.nz/folder/C3Q0WQjT#vRUethZLPiYSo2B4nE_etg).
+
+For the full dependency checklist (including `compact.sqlite3` and launcher),
+see [Dependencies and Downloads](Dependencies-and-Downloads).
+
+## Configuration and networking
+
+### Which ports matter by default
+
+Common defaults:
+
+*   `1237`: login public
+*   `1239`: game public
+*   `1250`: game stream
+*   `1280`: optional game Web API
+
+### What should `GameServers` host be for local use
+
+Use `127.0.0.1` for local machine tests.
+For LAN or external players, set a reachable address.
+
+## Troubleshooting
+
+### `DataAnnotation validation failed ... GameServers` on login startup
+
+Your login config is missing `GameServers`.
+Add at least one entry in `AAEmu.Login/Config.Local.json` or environment
+variables.
+
+### Client crashes or cannot enter world
+
+Check:
+
+1.  login and game services are both running,
+2.  `GameServers` host/port are reachable,
+3.  `game_pak` path and `compact.sqlite3` are valid.
+
+### First stop for common setup failures
+
+Use [Mini troubleshoot guide](Mini-troubleshoot-guide).
+
+## Related
+
+*   [Home](Home)
+*   [Installation & Setup](Installation-&-Setup)
+*   [Working with the Config.json files and server listings](Working-with-the-Config.json-files-and-server-listings)
+*   [Getting Help](Getting-Help)

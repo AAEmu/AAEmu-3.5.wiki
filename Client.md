@@ -1,15 +1,40 @@
-## For AAEmu version 3.0.3.0
+# Client Downloads
 
-- **Client v.3.0.3.0 (r330995):**
-1. [MEGA](https://mega.nz/folder/C3Q0WQjT#vRUethZLPiYSo2B4nE_etg/file/urYCTQ4a)
-2. [GDRIVE](https://drive.google.com/file/d/1KQE-OIgGaOSqr69MufLe8R6odaIK8nit/view?usp=sharing)
+*   Audience: Contributors, players, and testers
+*   Last verified against: `develop` on February 28, 2026
+*   Prerequisites: Internet access and enough disk space for client files
 
-## For AAEmu version 3.0.4.2
+Our current `develop` branch requires client version 1.2 (revision `208022`).
+Download links are listed below.
 
-- **Client v.3.0.4.2 (r336598):**
-1. [MEGA](https://mega.nz/file/Gygi1BZQ#9YZChSF7NwWyGWnhu79mwDfDOBoT8hCcoH_zMB-kD9c)
-2. [MEGA](https://mega.nz/file/j7QRQboS#_XRVGqlyQWk8OGo0jQF7SoAttsJFBAwLSMwB7H-RwUc)
+Besides connecting to the server, the client data is also needed for server
+configuration.
 
-## Archeage Game Launcher
+## For AAEmu version 1.2
 
-- **Launcher:** [github](https://github.com/ZeromusXYZ/AAEmu-Launcher/releases)  [wiki](https://github.com/ZeromusXYZ/AAEmu-Launcher/wiki)
+### Client v1.2 (`r208022`)
+
+1.  [MEGA](https://mega.nz/folder/GnwjQCrZ#WNWzX_lDvkzCqoTtt7I42Q) -
+    `ArcheAge 1.2.4.13 (r208022) for AAEmu.7z`
+2.  [MEGA][client-download-mega-patched] -
+    `Trion_1.2_(r208022)_BROC_FULL_PATCHED_CLIENT.zip`
+3.  [Google][client-download-google] - `aaemu client.zip` (multiple files)
+
+### Launcher
+
+*   [Releases](https://github.com/ZeromusXYZ/AAEmu-Launcher/releases)
+*   [Wiki](https://github.com/ZeromusXYZ/AAEmu-Launcher/wiki)
+
+### Extra client archives
+
+*   [MEGA client directory (multiple versions)](https://mega.nz/folder/C3Q0WQjT#vRUethZLPiYSo2B4nE_etg)
+
+## Related
+
+*   [Home](Home)
+*   [Installation & Setup](Installation-&-Setup)
+*   [Aspire Development Guide](Aspire-Development-Guide)
+
+[client-download-google]: https://drive.google.com/drive/folders/1_pIBVHIm1YFal-nteGaVuXjTv3Yrsv4Q
+
+[client-download-mega-patched]: https://mega.nz/folder/C3Q0WQjT#vRUethZLPiYSo2B4nE_etg/file/qyAVQY4I

@@ -1,84 +1,90 @@
-# Default settings
+# Working with Config Files and Server Listings
 
-The default settings included in the ``ExampleConfig.json`` files should be good for most instances of testing locally and within a LAN environment.
-For the login server this is [AAEmu.Login/ExampleConfig.json](https://github.com/NL0bP/AAEmu/blob/develop/AAEmu.Login/ExampleConfig.json) and for the game server this would be [AAEmu.Game/ExampleConfig.json](https://github.com/NL0bP/AAEmu/blob/develop/AAEmu.Game/ExampleConfig.json).
+*   Audience: Contributors, players, and testers
+*   Last verified against: `develop` on February 28, 2026
+*   Prerequisites: Basic JSON editing and AAEmu project structure familiarity
 
-## Login server ``Config.json``
+## Overview
 
-As of writing, below is the current example for the login server with added comments of what each line does
+AAEmu now stores login server listings in configuration (`GameServers`) instead
+of MySQL `aaemu_login.game_servers`.
 
-```JSON
+This allows consistent behavior across manual, Docker, and Aspire workflows.
+
+## Login server `Config.json` and `Config.Local.json`
+
+The login server reads configuration from JSON files and environment variables.
+Use `Config.Local.json` for machine-specific overrides.
+
+### `GameServers` schema
+
+`GameServers` is a list of server entries with this shape:
+
+```json
 {
-  "SecretKey": "test",       // Private key used between login and game server
-  "AutoAccount": true,       // If true, the server will automatically create new accounts if the used username does not exist yet. Set to false, if you want to make your own account creation API
-  "InternalNetwork": {       // This block has settings related to communication between login and game server
-    "Host": "*",             // IP address the server listens on where game server can try to connect to, can use * as wildcard, use exact IP for increased security
-    "Port": 1234             // Port the game server can connect to (Private, Game Server)
-  },
-  "Network": {               // This block has settings related to the game client login
-    "Host": "*",             // IP address the server listens on where the launcher and client will try to connect to, can use * as wildcard
-    "Port": 1237,            // Port the launcher and client need to use to login (Public, Client & Launcher)
-    "NumConnections": 10
-  },
-  "Connections": {        
-    "MySQLProvider": {       // This block contains the information on how the login server can connect to the MySQL server
-      "Host": "%db_host%",
-      "Port": "%db_port%",
-      "User": "%db_user%",
-      "Password": "%db_password%",
-      "Database": "aaemu_login"
+  "GameServers": [
+    {
+      "Id": 1,
+      "Name": "AAEmu.Game",
+      "Host": "127.0.0.1",
+      "Port": 1239,
+      "Hidden": false
     }
-  }
+  ]
 }
 ```
 
-## Game server ``Config.json``
+Field meanings:
 
-As of writing, below is the current example for the game server with added comments of what each line does
+*   `Id`: unique game server id.
+*   `Name`: display name in server selection.
+*   `Host`: address reachable by clients.
+*   `Port`: client connection port.
+*   `Hidden`: whether to hide this entry from listing.
 
-```JSON
-{
-    "Id": 1,                    // Server instance ID
-    "AdditionalesId": [],       // Different connector instance IDs for login server map (aka test server alias), normally not used
-    "SecretKey": "test",        // Private key used between login and game server
-    "Network": {                // This block contains setting related to the game client and normal gameplay data
-        "Host": "*",            // IP address the server listens on where the game client will try to connect to as defined in the server listing, can use * as wildcard
-        "Port": 1239,           // Port the game client must connect to as defined in the server listing
-        "NumConnections": 10
-    },
-    "StreamNetwork": {          // This block contains setting related to the game client and streaming gameplay data
-        "Host": "*",            // IP address the server listens on where the game client will connect to as defined in the server listing, can use * as wildcard
-        "Port": 1250            // Port the game client must connect to. Cannot be changed, must be 1250
-    },
-    "WebApiNetwork": {          // If this block exists, defines where the game server's Web API is hosted on
-        "Host": "*",            // IP Address the Web API listens on, can use * as a wildcard
-        "Port": 1280            // Port the Web API listens on
-    },
-    "LoginNetwork": {           // This block contains settings on how to connect with the login server
-        "Host": "%login_host%", // IP Address the login server is running on
-        "Port": "%login_port%"  // Port the login server is accepting internal connections on, 1234 by default
-    },
-    "Connections": {
-        "MySQLProvider": {      // This block contains the information on how the game server can connect to the MySQL server
-            "Host": "%db_host%",
-            "Port": "%db_port%",
-            "User": "%db_user%",
-            "Password": "%db_password%",
-            "Database": "aaemu_game"
-        }
-    },
-    "CharacterNameRegex": "^[a-zA-Z0-9а-яА-Я]{1,18}$",  // Regex expression used to validate new character names
-    "MaxConcurencyThreadPool": 8,                       // Number of thread pools used by the game server
-    "HeightMapsEnable": true                            // When true loads heightmap data from the client game_pak, can be set to false if there is no testing done on skills or AI to speed up server boot. Recommended to always be on
-}
+### Environment variable mapping (login)
+
+You can define server entries via environment variables:
+
+```text
+GameServers__0__ID=1
+GameServers__0__Name=AAEmu.Game
+GameServers__0__Host=127.0.0.1
+GameServers__0__Port=1239
+GameServers__0__Hidden=false
 ```
 
-## The ``aaemu_login.game_servers`` table in MySQL
+## Game server configuration and precedence
 
-![image](https://github.com/AAEmu/AAEmu/assets/8280756/31a4373c-30bf-44fb-85bd-0dd08b979ae9)
-The table has the following fields
-- **ID**, this is the game server ID as defined in it's ``config.json`` file
-- **Name**, the name displayed in the game client's server listing
-- **Host**, IP address or host name of the game server. If not a IP address, the login server will try to resolve it to a IP and send that to the game clients that are connecting
-- **Port**, port that the game client needs to use to connect to the game server
-- **Hidden**, is this server hidden from the list
+The game server supports `Config.Local.json` as the final override layer.
+
+Effective load order:
+
+1.  `AAEmu.Game/Config.json`
+2.  `AAEmu.Game/Configurations/*.json` (all matching files)
+3.  `AAEmu.Game/Config.Local.json` (loaded last)
+
+If the same setting exists in multiple places, `Config.Local.json` wins.
+
+## `game_pak` configuration
+
+Set `game_pak` source in one of these places:
+
+*   `AAEmu.Game/Configurations/ClientData.json`, or
+*   `AAEmu.Game/Config.Local.json` for local override.
+
+For contributor workflows, prefer `Config.Local.json`.
+
+## Migration note from old setup docs
+
+Older instructions referenced `aaemu_login.game_servers` and SQL inserts.
+That is no longer the source of truth for server listings.
+
+Use login `GameServers` configuration instead.
+
+## Related
+
+*   [Installation & Setup](Installation-&-Setup)
+*   [Aspire Development Guide](Aspire-Development-Guide)
+*   [Mini troubleshoot guide](Mini-troubleshoot-guide)
+*   [FAQ](FAQ)

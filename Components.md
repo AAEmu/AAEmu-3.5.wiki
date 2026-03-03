@@ -1,82 +1,83 @@
-### Understanding AAEmu Components
+# Understanding AAEmu Components
 
-Its important to understand AAEmu compontents to be able to setup your own server and start playing with it and contribute to the project.
+*   Audience: Contributors, players, and testers
+*   Last verified against: `develop` on February 28, 2026
+*   Prerequisites: None
 
-#### Database Components
+Understanding the project components makes setup and debugging much easier.
 
-##### Archeage Reference Database (Sqlite - ReadOnly)
+## Data components
 
-This is the original Archeage database, contains the majority of references, loot tables, configurations related to the all components in the Archeage world. This database is readonly and is used to read all the original game data and start the server on its initial state.
+### ArcheAge reference database (SQLite, read-only)
 
-##### Archeage State Database (MySQL - Read/Write)
+This is the reference game data used by the server at startup.
 
-This is the database that contains all the state changes made in Archeage world.
+### ArcheAge state database (MySQL, read/write)
 
-Support changes like:
+This stores mutable game state.
 
--   Player Characters (Level, Skills, Experience, Quests, Labor points, etc)
--   Housing information
--   Items acquired (Inventory, Bank, etc)
+It uses two schemas:
 
-This database is composes of two schemas:
+1.  `aaemu_game`: world and character state.
+2.  `aaemu_login`: account/login state.
 
-1. `aaemu_game`: All the state changes made to the Archeage world,
-1. `aaemu_login`: All data related to login/account of the players.
+## Application components
 
-#### Application Components
+### Aspire AppHost (optional orchestration)
 
-##### Login Server
+Aspire AppHost is the preferred contributor workflow for local development.
+It orchestrates MySQL, login server, and game server, and injects runtime
+configuration through environment variables.
 
-This is the server that handles the login process from both archeage clients and game server.
+It does not replace login/game components. It orchestrates them.
 
-This server uses the `Archeage State Database` to check the account and load characters information to be used by the Game Client in the login process.
+### Login server
 
-##### Game Server
+Handles authentication and server listing for clients.
 
-This is the main application of the project and that handles all ingame server process.
+Public login networking is ASP.NET Core Kestrel-based.
 
-This server uses both `Archeage References Database` and `Archeage State Database` to be loaded and keeping the state of the world.
+### Game server
 
-##### Game Launcher
+Main world simulation process.
+Uses reference data (SQLite) and mutable state (MySQL).
 
-This is an application that start the Archeage Client targeting the specific Emulated Login Server.
+### Game launcher
 
-##### Archeage Client
+Starts the ArcheAge client against a chosen login server.
 
-This is the Archeage Game Client used to play and connect to the **AAEmu**lated Game Server.
+### ArcheAge client
 
-**Version 1.2** is the version of the client this project is mainly designed to work for,
-**Other versions have varying, but generally less, support**
+Playable client used for testing and gameplay.
 
-#### How components interact
+AAEmu `develop` targets client 1.2 (`r208022`).
+
+## How components interact
 
 ```mermaid
 sequenceDiagram
     actor You
     participant Login as ArcheAge-LoginServer
-    participant G as ArcheAge-GameServer
-    participant L as ArcheAge-Launcher
-    participant C as ArcheAge-Client
+    participant Game as ArcheAge-GameServer
+    participant Launcher as ArcheAge-Launcher
+    participant Client as ArcheAge-Client
 
     You -->> Login : Start
-    activate Login
+    You -->> Game : Start
+    Game ->> Login : Register / internal comms
 
-    You -->> G : Start
-    activate G
-
-    G ->> Login : Connect
-    You -->> L : Start
-    activate L
-    L -->> Login : Connect (Check server is online, Play button enabled)
-    You -->> L : Play Button Click
-    L -->> C : Start AA Client
-    activate C
-    deactivate L
-    C ->> Login: Connect and list available Servers
-    You -->> C : Select Server
-    C ->> G : Connect to server
-    C ->> You : Play Time! 🥳🥳🥳
-    deactivate C
-    deactivate G
-    deactivate Login
+    You -->> Launcher : Start
+    Launcher -->> Login : Check status and authenticate
+    You -->> Launcher : Click Play
+    Launcher -->> Client : Start ArcheAge client
+    Client ->> Login: Fetch server list and authenticate
+    You -->> Client : Select server
+    Client ->> Game : Connect to game world
 ```
+
+## Related
+
+*   [Home](Home)
+*   [Aspire Development Guide](Aspire-Development-Guide)
+*   [Installation & Setup](Installation-&-Setup)
+*   [Working with the Config.json files and server listings](Working-with-the-Config.json-files-and-server-listings)
