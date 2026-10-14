@@ -162,16 +162,16 @@ This guide will help you get started with the AAEmu project both as an experienc
     ![image](https://github.com/AAEmu/AAEmu/assets/19890735/8057a89d-d773-4294-a5ed-1c22dfaf69ef)
 
 6.  Add the path as one of the `Source` options in the `ClientData.json` file like the following:
-        {
-            "ClientData": {
-                "PreferClientHeightMap": true,
-                "Sources": [
-                    "ClientData",
-                    "ClientData/game_pak",
-                    "C:/path/to/your/archeage/client/game_pak"
-                ]
-            }
-        }
+    {
+    "ClientData": {
+    "PreferClientHeightMap": true,
+    "Sources": \[
+    "ClientData",
+    "ClientData/game\_pak",
+    "C:/path/to/your/archeage/client/game\_pak"
+    ]
+    }
+    }
     Note the path here uses forward slashes, and the last entry does not require a comma at the end.
 
 #### Login Server Configuration

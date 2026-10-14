@@ -71,8 +71,8 @@ git submodule update --init --recursive
     *   `compact.sqlite3` (клиентская БД)
     *   `compact.server.table.sqlite3` (серверная БД)
 2.  Проверьте контрольные суммы:
-        compact.sqlite3          MD5: 7A2E4D1F3B... (укажите актуальные)
-        compact.server.table.sqlite3 SHA-256: 9F8A5B2C7D...
+    compact.sqlite3          MD5: 7A2E4D1F3B... (укажите актуальные)
+    compact.server.table.sqlite3 SHA-256: 9F8A5B2C7D...
 3.  Поместите файлы в:\
     `AAEmu\AAEmu.Game\Data\`
 
@@ -204,9 +204,9 @@ VALUES (
 ### 5.2 Настройка клиента
 
 1.  В файле `ArcheAge\system.cfg`:
-        cl_serveraddr = 127.0.0.1
-        cl_serverport = 1239
-        cl_use_test_servers = 1
+    cl\_serveraddr = 127.0.0.1
+    cl\_serverport = 1239
+    cl\_use\_test\_servers = 1
 2.  В лаунчере:\
     ![Launcher Config](https://i.imgur.com/9GgT7kL.png)
     *   Path: `...\ArcheAge\bin32\archeage.exe`
